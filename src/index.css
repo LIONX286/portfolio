@@ -1,0 +1,712 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@100;200;300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Futuristic Color Palette */
+  --color-neon-orange: #f97316;
+  --color-neon-orange-dark: #ea580c;
+  --color-neon-orange-light: #fb923c;
+  --color-neon-cyan: #06b6d4;
+  --color-neon-cyan-light: #67e8f9;
+  --color-neon-cyan-dark: #0891b2;
+  --color-deep-purple: #7c3aed;
+  --color-deep-purple-dark: #5b21b6;
+  --color-deep-purple-light: #a78bfa;
+  --color-electric-blue: #3b82f6;
+  --color-electric-blue-light: #60a5fa;
+  --color-electric-blue-dark: #1d4ed8;
+  --color-cyber-black: #0a0a0f;
+  --color-cyber-black-light: #111118;
+  --color-cyber-gray: #1a1a24;
+  --color-cyber-gray-light: #252532;
+  --color-cyber-white: #e2e8f0;
+  --color-cyber-white-dim: #94a3b8;
+
+  /* Font Families */
+  --font-orbitron: 'Orbitron', sans-serif;
+  --font-rajdhani: 'Rajdhani', sans-serif;
+  --font-jetbrains: 'JetBrains Mono', monospace;
+  --font-sans: 'Rajdhani', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0a0a0f;
+    color: #e2e8f0;
+  }
+
+  body {
+    font-family: var(--font-rajdhani);
+    background-color: #0a0a0f;
+    color: #e2e8f0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-orbitron);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  code, pre, kbd, samp {
+    font-family: var(--font-jetbrains);
+  }
+
+n  /* Selection */
+  ::selection {
+    background: rgba(249, 115, 22, 0.3);
+    color: #fff;
+    text-shadow: 0 0 10px #f97316;
+  }
+
+  /* Scrollbar - Minimal Neon */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0a0a0f;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #f97316, #7c3aed, #06b6d4);
+    border-radius: 3px;
+    box-shadow: 0 0 6px rgba(249, 115, 22, 0.4);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #fb923c, #a78bfa, #67e8f9);
+    box-shadow: 0 0 10px rgba(249, 115, 22, 0.6);
+  }
+
+  /* Firefox scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #f97316 #0a0a0f;
+  }
+}
+
+/* ============================================
+   ANIMATED BACKGROUND SYSTEM
+   ============================================ */
+
+@layer components {
+  /* Main dynamic background */
+  .fut-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    background: 
+      radial-gradient(ellipse at 20% 80%, rgba(124, 58, 237, 0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(6, 182, 212, 0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(249, 115, 22, 0.08) 0%, transparent 60%);
+  }
+
+  .fut-bg::before,
+  .fut-bg::after {
+    content: '';
+    position: absolute;
+    inset: -50%;
+    pointer-events: none;
+  }
+
+  .fut-bg::before {
+    background: 
+      radial-gradient(circle at 30% 70%, rgba(249, 115, 22, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 70% 30%, rgba(124, 58, 237, 0.06) 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.04) 0%, transparent 50%);
+    animation: fut-bg-pulse 15s ease-in-out infinite alternate;
+  }
+
+  .fut-bg::after {
+    background-image:
+      linear-gradient(rgba(6, 182, 212, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(6, 182, 212, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: fut-grid-move 30s linear infinite;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+  }
+
+  /* Particle overlay */
+  .fut-particles {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .fut-particles::before,
+  .fut-particles::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: rgba(6, 182, 212, 0.6);
+    box-shadow: 0 0 8px rgba(6, 182, 212, 0.5);
+    animation: fut-particle-float 20s ease-in-out infinite;
+  }
+
+  .fut-particles::before {
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+    animation-duration: 25s;
+  }
+
+  .fut-particles::after {
+    top: 60%;
+    left: 70%;
+    background: rgba(249, 115, 22, 0.5);
+    box-shadow: 0 0 8px rgba(249, 115, 22, 0.4);
+    animation-delay: -10s;
+    animation-duration: 22s;
+  }
+
+  /* Scanline overlay */
+  .fut-scanlines {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0.04;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.3) 2px,
+      rgba(0, 0, 0, 0.3) 4px
+    );
+    animation: fut-scanline-flicker 0.15s infinite;
+  }
+
+  /* Vignette effect */
+  .fut-vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 0%, rgba(10, 10, 15, 0.6) 100%);
+  }
+}
+
+/* ============================================
+   GLOW & EFFECT UTILITIES
+   ============================================ */
+
+@layer utilities {
+  /* Glow effects */
+  .fut-glow {
+    box-shadow: 
+      0 0 5px rgba(249, 115, 22, 0.5),
+      0 0 20px rgba(249, 115, 22, 0.3),
+      0 0 40px rgba(249, 115, 22, 0.1);
+  }
+
+  .fut-glow-cyan {
+    box-shadow: 
+      0 0 5px rgba(6, 182, 212, 0.5),
+      0 0 20px rgba(6, 182, 212, 0.3),
+      0 0 40px rgba(6, 182, 212, 0.1);
+  }
+
+  .fut-glow-purple {
+    box-shadow: 
+      0 0 5px rgba(124, 58, 237, 0.5),
+      0 0 20px rgba(124, 58, 237, 0.3),
+      0 0 40px rgba(124, 58, 237, 0.1);
+  }
+
+  .fut-glow-text {
+    text-shadow: 
+      0 0 5px rgba(249, 115, 22, 0.8),
+      0 0 10px rgba(249, 115, 22, 0.6),
+      0 0 20px rgba(249, 115, 22, 0.3);
+  }
+
+  .fut-glow-text-cyan {
+    text-shadow: 
+      0 0 5px rgba(6, 182, 212, 0.8),
+      0 0 10px rgba(6, 182, 212, 0.6),
+      0 0 20px rgba(6, 182, 212, 0.3);
+  }
+
+  /* Glassmorphism cards */
+  .fut-card {
+    background: rgba(26, 26, 36, 0.6);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(249, 115, 22, 0.15);
+    border-radius: 16px;
+    box-shadow: 
+      0 4px 30px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .fut-card-cyan {
+    background: rgba(26, 26, 36, 0.6);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(6, 182, 212, 0.15);
+    border-radius: 16px;
+    box-shadow: 
+      0 4px 30px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .fut-card-purple {
+    background: rgba(26, 26, 36, 0.6);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(124, 58, 237, 0.15);
+    border-radius: 16px;
+    box-shadow: 
+      0 4px 30px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  /* Border glows */
+  .fut-border-glow {
+    border: 1px solid rgba(249, 115, 22, 0.3);
+    box-shadow: 
+      0 0 5px rgba(249, 115, 22, 0.2),
+      inset 0 0 5px rgba(249, 115, 22, 0.05);
+  }
+
+  .fut-border-glow-cyan {
+    border: 1px solid rgba(6, 182, 212, 0.3);
+    box-shadow: 
+      0 0 5px rgba(6, 182, 212, 0.2),
+      inset 0 0 5px rgba(6, 182, 212, 0.05);
+  }
+
+  /* Shimmer effect */
+  .fut-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .fut-shimmer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.08),
+      transparent
+    );
+    animation: fut-shimmer-sweep 3s ease-in-out infinite;
+  }
+
+  /* Floating animation */
+  .fut-float {
+    animation: fut-float 6s ease-in-out infinite;
+  }
+
+  .fut-float-slow {
+    animation: fut-float 10s ease-in-out infinite;
+  }
+
+  /* Pulsate animation */
+  .fut-pulsate {
+    animation: fut-pulsate 2s ease-in-out infinite;
+  }
+
+  .fut-pulsate-slow {
+    animation: fut-pulsate 4s ease-in-out infinite;
+  }
+
+  /* Glitch text effect */
+  .fut-glitch-text {
+    position: relative;
+  }
+
+  .fut-glitch-text::before,
+  .fut-glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .fut-glitch-text::before {
+    color: #06b6d4;
+    z-index: -1;
+    animation: fut-glitch-1 3s infinite linear alternate-reverse;
+  }
+
+  .fut-glitch-text::after {
+    color: #f97316;
+    z-index: -2;
+    animation: fut-glitch-2 2s infinite linear alternate-reverse;
+  }
+
+  /* Grid background pattern */
+  .fut-grid-bg {
+    background-image:
+      linear-gradient(rgba(6, 182, 212, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(6, 182, 212, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .fut-grid-bg-dense {
+    background-image:
+      linear-gradient(rgba(6, 182, 212, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(6, 182, 212, 0.07) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  /* Scanline utility */
+  .fut-scanline {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .fut-scanline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.5), transparent);
+    animation: fut-scanline-move 3s linear infinite;
+  }
+
+  /* Neon button base */
+  .fut-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    font-family: var(--font-orbitron);
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #0a0a0f;
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 
+      0 0 10px rgba(249, 115, 22, 0.3),
+      0 4px 15px rgba(0, 0, 0, 0.3);
+  }
+
+  .fut-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+      0 0 20px rgba(249, 115, 22, 0.5),
+      0 6px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  .fut-btn-cyan {
+    background: linear-gradient(135deg, #06b6d4, #0891b2);
+    color: #0a0a0f;
+    box-shadow: 
+      0 0 10px rgba(6, 182, 212, 0.3),
+      0 4px 15px rgba(0, 0, 0, 0.3);
+  }
+
+  .fut-btn-cyan:hover {
+    box-shadow: 
+      0 0 20px rgba(6, 182, 212, 0.5),
+      0 6px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  .fut-btn-outline {
+    background: transparent;
+    color: #f97316;
+    border: 1px solid rgba(249, 115, 22, 0.5);
+    box-shadow: 
+      0 0 5px rgba(249, 115, 22, 0.2),
+      inset 0 0 5px rgba(249, 115, 22, 0.05);
+  }
+
+  .fut-btn-outline:hover {
+    background: rgba(249, 115, 22, 0.1);
+    box-shadow: 
+      0 0 15px rgba(249, 115, 22, 0.4),
+      inset 0 0 10px rgba(249, 115, 22, 0.1);
+  }
+
+  /* Holographic sheen */
+  .fut-holo {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .fut-holo::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      45deg,
+      transparent 40%,
+      rgba(255, 255, 255, 0.03) 50%,
+      transparent 60%
+    );
+    animation: fut-holo-sweep 5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* Status indicators */
+  .fut-status {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 5px rgba(16, 185, 129, 0.5);
+    animation: fut-status-pulse 2s ease-in-out infinite;
+  }
+
+  .fut-status-warning {
+    background: #f97316;
+    box-shadow: 0 0 5px rgba(249, 115, 22, 0.5);
+  }
+
+  .fut-status-error {
+    background: #ef4444;
+    box-shadow: 0 0 5px rgba(239, 68, 68, 0.5);
+  }
+
+  /* Terminal/code block styling */
+  .fut-terminal {
+    background: #111118;
+    border: 1px solid rgba(249, 115, 22, 0.2);
+    border-radius: 12px;
+    box-shadow: 
+      0 0 20px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  }
+
+  .fut-terminal-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .fut-terminal-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .fut-terminal-dot-red { background: #ef4444; }
+  .fut-terminal-dot-yellow { background: #f59e0b; }
+  .fut-terminal-dot-green { background: #10b981; }
+}
+
+/* ============================================
+   KEYFRAMES
+   ============================================ */
+
+@keyframes fut-bg-pulse {
+  0% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.1) rotate(2deg);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.5;
+  }
+}
+
+@keyframes fut-grid-move {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(60px, 60px);
+  }
+}
+
+@keyframes fut-particle-float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.6;
+  }
+  25% {
+    transform: translate(30px, -50px) scale(1.2);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate(-20px, -100px) scale(0.8);
+    opacity: 0.4;
+  }
+  75% {
+    transform: translate(50px, -30px) scale(1.1);
+    opacity: 0.7;
+  }
+}
+
+@keyframes fut-scanline-flicker {
+  0%, 100% {
+    opacity: 0.04;
+  }
+  50% {
+    opacity: 0.06;
+  }
+}
+
+@keyframes fut-shimmer-sweep {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+@keyframes fut-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes fut-pulsate {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes fut-glitch-1 {
+  0% {
+    opacity: 0;
+    transform: translate(0);
+    clip-path: inset(0 0 0 0);
+  }
+  2% {
+    opacity: 1;
+    transform: translate(-2px, 2px);
+    clip-path: inset(10% 0 40% 0);
+  }
+  4% {
+    opacity: 0;
+    transform: translate(0);
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes fut-glitch-2 {
+  0% {
+    opacity: 0;
+    transform: translate(0);
+    clip-path: inset(0 0 0 0);
+  }
+  2% {
+    opacity: 1;
+    transform: translate(2px, -2px);
+    clip-path: inset(30% 0 10% 0);
+  }
+  4% {
+    opacity: 0;
+    transform: translate(0);
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes fut-scanline-move {
+  0% {
+    top: -5%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: 105%;
+    opacity: 0;
+  }
+}
+
+@keyframes fut-holo-sweep {
+  0% {
+    transform: translateX(-100%) rotate(45deg);
+  }
+  100% {
+    transform: translateX(100%) rotate(45deg);
+  }
+}
+
+@keyframes fut-status-pulse {
+  0%, 100% {
+    box-shadow: 0 0 5px currentColor;
+  }
+  50% {
+    box-shadow: 0 0 15px currentColor, 0 0 30px currentColor;
+  }
+}
+
+/* ============================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .fut-bg::after {
+    background-size: 40px 40px;
+  }
+  
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+}
